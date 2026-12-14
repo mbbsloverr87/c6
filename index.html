@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BITTugagement Campaign - Ad Manager Preview</title>
+  <style>
+    :root {
+      --bg-dark: #0e1a22;
+      --bg-panel: #152530;
+      --bg-card: #1b2f3c;
+      --border-subtle: #2b4252;
+      --text-main: #eef4f8;
+      --text-muted: #9eb3c2;
+      --accent-blue: #1877f2;
+      --accent-pill: #1c4b82;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #091117;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 12px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--bg-dark);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .page-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+      background: #223847;
+    }
+
+    .campaign-meta {
+      min-width: 0;
+    }
+
+    .campaign-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .campaign-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #31a24c;
+      display: inline-block;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #3a5060;
+      transition: 0.25s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--accent-blue);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+
+    .more-btn {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    /* Action Buttons Row */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+
+    .action-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .action-btn:hover {
+      background-color: #233b4b;
+    }
+
+    /* Sections */
+    .section {
+      padding: 10px 14px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .link-action {
+      background: none;
+      border: none;
+      color: #6cb4ff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Timeframe Pills with Plain Calendar Icon */
+    .timeframe-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .tf-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tf-pill.active {
+      background-color: var(--accent-pill);
+      color: #ffffff;
+    }
+
+    .plain-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    /* Metrics Grid */
+    .metrics-box {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .metric-cell {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .metric-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .metric-value {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .daily-budget-row {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 13px;
+      color: #6cb4ff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Setup List (Budget & Schedule with Plain Icons) */
+    .setup-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+
+    .setup-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .setup-item:last-child {
+      border-bottom: none;
+    }
+
+    .setup-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .setup-icon-wrap {
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .setup-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .setup-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .edit-pencil {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Ad Set & Ad Card */
+    .sub-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .ad-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ad-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #233846;
+      flex-shrink: 0;
+    }
+
+    /* Exact Preview Ad Button & Icon */
+    .preview-ad-btn {
+      width: 100%;
+      background-color: #243846;
+      border: 1px solid #355063;
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .preview-ad-btn:hover {
+      background-color: #2c4557;
+    }
+
+    .preview-ad-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Edit Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 40;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background-color: #162631;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background-color: #0e1a22;
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .avatar-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-preview-lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--border-subtle);
+      background: #223847;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-secondary {
+      background: #273d4c;
+      color: var(--text-main);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Mobile Feed Preview Screen (White Card Style) */
+    .feed-preview-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      color: #1c1e21;
+      z-index: 50;
+      overflow-y: auto;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    .feed-preview-screen.open {
+      display: block;
+    }
+
+    .feed-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e4e6eb;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .feed-top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feed-back-btn {
+      background: none;
+      border: none;
+      color: #1c1e21;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .feed-date {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1c1e21;
+      line-height: 1.2;
+    }
+
+    .feed-time {
+      font-size: 12px;
+      color: #65676b;
+    }
+
+    .feed-top-icons {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #1c1e21;
+    }
+
+    .feed-media-box {
+      width: 100%;
+      background-color: #0b0d10;
+      position: relative;
+    }
+
+    .feed-media-poster {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feed-player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background-color: #111315;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* White Feed Card Matching Reference */
+    .white-feed-card {
+      background-color: #ffffff;
+      color: #1c1e21;
+      padding: 12px 14px 6px;
+    }
+
+    .feed-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .feed-headline-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1c1e21;
+      line-height: 1.35;
+    }
+
+    .subscribe-pill-btn {
+      background-color: #e4e6eb;
+      color: #1c1e21;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .counts-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 10px;
+      border-bottom: 1px solid #e4e6eb;
+      font-size: 13px;
+      color: #65676b;
+    }
+
+    .counts-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .blue-like-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #1877f2;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .feed-action-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 0;
+      border-bottom: 1px solid #e4e6eb;
+    }
+
+    .feed-action-btn {
+      background: none;
+      border: none;
+      color: #65676b;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .feed-action-btn:hover {
+      background-color: #f0f2f5;
+    }
+
+    .feed-action-btn.liked {
+      color: #1877f2;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button class="back-btn" type="button" aria-label="Back">&lt;</button>
+        <img id="headerPageAvatar" class="page-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23233b4b'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='22' font-family='sans-serif'>FB</text></svg>" alt="Page Profile" />
+        <div class="campaign-meta">
+          <div id="campaignTitleDisplay" class="campaign-title">BITTugagement Campaign</div>
+          <div class="campaign-sub">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusText">Active</span>
+            <span>&bull;</span>
+            <span id="pageNameDisplay">Engagement</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-right">
+        <label class="toggle-switch" title="Campaign Active Toggle">
+          <input id="activeToggle" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+        <button class="more-btn" type="button" onclick="openEditModal()" aria-label="More options">&#8942;</button>
+      </div>
+    </header>
+
+    <!-- Edit & Duplicate Buttons -->
+    <div class="action-row">
+      <button class="action-btn" type="button" onclick="openEditModal()">
+        <span>&#9998;</span>
+        <span>Edit</span>
+      </button>
+      <button class="action-btn" type="button" onclick="duplicateCampaign()">
+        <span>&#10697;</span>
+        <span>Duplicate</span>
+      </button>
+    </div>
+
+    <!-- Results Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Results</h2>
+        <button class="link-action" type="button">Analyze</button>
+      </div>
+
+      <!-- Plain Calendar Icon in Timeframe Selector -->
+      <div class="timeframe-bar">
+        <button class="tf-pill" type="button" onclick="setTimeframe(this, '7 days')">
+          <svg class="plain-icon" viewBox="0 0 24 24" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="17" rx="2" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+          </svg>
+          <span>7 days</span>
+        </button>
+
+        <button class="tf-pill active" type="button" onclick="setTimeframe(this, 'Last 30 days')">
+          <span>Last 30 days</span>
+        </button>
+
+        <button class="tf-pill" type="button" onclick="setTimeframe(this, 'Maximum')">
+          <span>Maximum</span>
+        </button>
+      </div>
+
+      <div class="metrics-box">
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <div id="metricResults" class="metric-value">1,240</div>
+            <div class="metric-label">Website subscribes</div>
+          </div>
+          <div class="metric-cell">
+            <div id="metricCost" class="metric-value">&#8377;18.50</div>
+            <div class="metric-label">Cost per Website Subscribe</div>
+          </div>
+          <div class="metric-cell">
+            <div id="metricReach" class="metric-value">48,900</div>
+            <div class="metric-label">Reach</div>
+          </div>
+          <div class="metric-cell">
+            <div id="metricImpressions" class="metric-value">72,410</div>
+            <div class="metric-label">Impressions</div>
+          </div>
+        </div>
+        <div class="daily-budget-row" onclick="openEditModal()">
+          <span id="dailyBudgetDisplay">&#8377;1,500.00 daily budget</span>
+          <span>&#9998;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Setup Section with Plain Card & Calendar Icons -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Setup</h2>
+        <button class="link-action" type="button" onclick="openEditModal()">Edit setup</button>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-item">
+          <div class="setup-left">
+            <div class="setup-icon-wrap">
+              <!-- Plain Card Icon -->
+              <svg class="plain-icon" viewBox="0 0 24 24" stroke-width="1.8">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </div>
+            <div>
+              <div class="setup-title">Budget</div>
+              <div id="setupBudgetSub" class="setup-sub">&#8377;1,500.00 INR per day, Highest Volume</div>
+            </div>
+          </div>
+          <button class="edit-pencil" type="button" onclick="openEditModal()" aria-label="Edit Budget">&#9998;</button>
+        </div>
+
+        <div class="setup-item">
+          <div class="setup-left">
+            <div class="setup-icon-wrap">
+              <!-- Plain Calendar Icon -->
+              <svg class="plain-icon" viewBox="0 0 24 24" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <line x1="3" y1="9" x2="21" y2="9" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+              </svg>
+            </div>
+            <div>
+              <div class="setup-title">Schedule</div>
+              <div id="setupScheduleSub" class="setup-sub">Dec 9, 2026 - ongoing</div>
+            </div>
+          </div>
+          <button class="edit-pencil" type="button" onclick="openEditModal()" aria-label="Edit Schedule">&#9998;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad Set & Ad Preview Section -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Ad Set</h2>
+      </div>
+      <div class="sub-card">
+        <div class="campaign-title">New Engagement Ad Set</div>
+        <div class="campaign-sub">Dec 9, 2026 - ongoing</div>
+      </div>
+
+      <div class="section-header" style="margin-top: 12px;">
+        <h2 class="section-title">Ad</h2>
+      </div>
+      <div class="sub-card">
+        <div class="ad-row">
+          <img id="adCardThumb" class="ad-thumb" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><rect width='96' height='96' fill='%23233b4b'/><text x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-size='14' font-family='sans-serif'>AD</text></svg>" alt="Ad thumbnail" />
+          <div>
+            <div class="campaign-title">New Engagement Ad</div>
+            <div id="adPageLabel" class="campaign-sub">Video &bull; Engagement</div>
+          </div>
+        </div>
+
+        <!-- Exact Preview Ad Icon -->
+        <button class="preview-ad-btn" type="button" onclick="openFeedPreview()">
+          <svg class="preview-ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2.5" y="3.5" width="19" height="17" rx="2.5" />
+            <rect x="6.5" y="7" width="11" height="6.5" rx="1" />
+            <line x1="6.5" y1="16.5" x2="11.5" y2="16.5" />
+            <line x1="14" y1="16.5" x2="17.5" y2="16.5" />
+          </svg>
+          <span>Preview Ad</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Edit Campaign & Facebook Page Profile Photo Modal -->
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-box">
+      <h3 id="editModalTitle" class="modal-title">Edit Campaign &amp; Facebook Page</h3>
+
+      <div class="field-group">
+        <label class="field-label" for="inputCampaignName">Campaign Name</label>
+        <input id="inputCampaignName" class="text-input" type="text" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inputPageName">Facebook Page Name</label>
+        <input id="inputPageName" class="text-input" type="text" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Facebook Page Thumbnail / Profile Photo</label>
+        <div class="avatar-edit-row">
+          <img id="modalAvatarPreview" class="avatar-preview-lg" src="" alt="Preview" />
+          <div>
+            <input id="pageThumbnailInput" type="file" accept="image/*" style="display: none;" onchange="handleThumbnailChange(event)" />
+            <button class="btn-secondary" type="button" onclick="document.getElementById('pageThumbnailInput').click()">
+              Change Page Photo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inputFeedHeadline">Ad Card Title / Text</label>
+        <input id="inputFeedHeadline" class="text-input" type="text" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inputBudget">Daily Budget (&#8377;)</label>
+        <input id="inputBudget" class="text-input" type="number" step="0.01" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" type="button" onclick="closeEditModal()">Cancel</button>
+        <button class="btn-primary" type="button" onclick="saveEditChanges()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Feed Preview Modal (White Card Layout) -->
+  <div id="feedPreviewScreen" class="feed-preview-screen">
+    <div class="feed-top-bar">
+      <div class="feed-top-left">
+        <button class="feed-back-btn" type="button" onclick="closeFeedPreview()" aria-label="Close Preview">&lt;</button>
+        <div>
+          <div class="feed-date">December 11</div>
+          <div class="feed-time">5:11 PM</div>
+        </div>
+      </div>
+      <div class="feed-top-icons">
+        <span title="Play">&#9654;</span>
+        <span title="Favorite">&#9825;</span>
+        <span title="Info">&#9432;</span>
+      </div>
+    </div>
+
+    <div class="feed-media-box">
+      <img id="feedVisualImg" class="feed-media-poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23101418'/><line x1='170' y1='190' x2='630' y2='190' stroke='%23ffffff' stroke-width='8'/><line x1='170' y1='410' x2='630' y2='410' stroke='%23ffffff' stroke-width='8'/><polygon points='400,135 376,170 424,170' fill='%23ffffff'/><polygon points='465,465 441,430 489,430' fill='%23ffffff'/><text x='400' y='332' text-anchor='middle' fill='%23ffffff' font-size='96' font-weight='800' font-family='Arial, sans-serif'>CRICKET</text></svg>" alt="Ad Preview Media" />
+      <div class="feed-player-bar">
+        <span>&#9208; 0:08 / 0:22</span>
+        <span>&#128266;</span>
+      </div>
+    </div>
+
+    <!-- White Card Matching Reference -->
+    <div class="white-feed-card">
+      <div class="feed-header-row">
+        <div id="feedCardHeadline" class="feed-headline-text">Find Inner Peace Through Yoga</div>
+        <button id="subscribeBtn" class="subscribe-pill-btn" type="button" onclick="toggleSubscribe()">Subscribe</button>
+      </div>
+
+      <div class="counts-row">
+        <div class="counts-left">
+          <span class="blue-like-badge">&#128077;</span>
+          <span id="likeCountText">12</span>
+        </div>
+        <span id="commentCountText">1 comment</span>
+      </div>
+
+      <div class="feed-action-bar">
+        <button id="feedLikeBtn" class="feed-action-btn" type="button" onclick="toggleFeedLike()">
+          <span>&#128077;</span>
+          <span>Like</span>
+        </button>
+        <button class="feed-action-btn" type="button" onclick="incrementComment()">
+          <span>&#128172;</span>
+          <span>Comment</span>
+        </button>
+        <button class="feed-action-btn" type="button" onclick="closeFeedPreview()">
+          <span>&#8618;</span>
+          <span>Share</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      campaignName: "BITTugagement Campaign",
+      pageName: "Engagement",
+      pageAvatar: document.getElementById("headerPageAvatar").src,
+      tempAvatar: null,
+      feedHeadline: "Find Inner Peace Through Yoga",
+      dailyBudget: 1500.00,
+      likes: 12,
+      liked: false,
+      comments: 1,
+      subscribed: false
+    };
+
+    document.getElementById("activeToggle").addEventListener("change", function () {
+      const active = this.checked;
+      document.getElementById("statusDot").style.backgroundColor = active ? "#31a24c" : "#8a99a6";
+      document.getElementById("statusText").textContent = active ? "Active" : "Paused";
+    });
+
+    function setTimeframe(el, label) {
+      document.querySelectorAll(".tf-pill").forEach((btn) => btn.classList.remove("active"));
+      el.classList.add("active");
+
+      const dataMap = {
+        "7 days": { results: "340", cost: "₹17.90", reach: "14,200", impressions: "21,850" },
+        "Last 30 days": { results: "1,240", cost: "₹18.50", reach: "48,900", impressions: "72,410" },
+        "Maximum": { results: "3,890", cost: "₹16.80", reach: "1,42,600", impressions: "2,18,900" }
+      };
+      const picked = dataMap[label] || dataMap["Last 30 days"];
+      document.getElementById("metricResults").textContent = picked.results;
+      document.getElementById("metricCost").textContent = picked.cost;
+      document.getElementById("metricReach").textContent = picked.reach;
+      document.getElementById("metricImpressions").textContent = picked.impressions;
+    }
+
+    function openEditModal() {
+      state.tempAvatar = state.pageAvatar;
+      document.getElementById("inputCampaignName").value = state.campaignName;
+      document.getElementById("inputPageName").value = state.pageName;
+      document.getElementById("inputFeedHeadline").value = state.feedHeadline;
+      document.getElementById("inputBudget").value = state.dailyBudget.toFixed(2);
+      document.getElementById("modalAvatarPreview").src = state.tempAvatar;
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    function handleThumbnailChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.tempAvatar = e.target.result;
+        document.getElementById("modalAvatarPreview").src = state.tempAvatar;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveEditChanges() {
+      const newCampaign = document.getElementById("inputCampaignName").value.trim();
+      const newPage = document.getElementById("inputPageName").value.trim();
+      const newHeadline = document.getElementById("inputFeedHeadline").value.trim();
+      const newBudget = parseFloat(document.getElementById("inputBudget").value);
+
+      if (newCampaign) state.campaignName = newCampaign;
+      if (newPage) state.pageName = newPage;
+      if (newHeadline) state.feedHeadline = newHeadline;
+      if (!isNaN(newBudget) && newBudget > 0) state.dailyBudget = newBudget;
+      if (state.tempAvatar) state.pageAvatar = state.tempAvatar;
+
+      const formattedBudget = state.dailyBudget.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      document.getElementById("campaignTitleDisplay").textContent = state.campaignName;
+      document.getElementById("pageNameDisplay").textContent = state.pageName;
+      document.getElementById("adPageLabel").textContent = "Video • " + state.pageName;
+      document.getElementById("headerPageAvatar").src = state.pageAvatar;
+      document.getElementById("adCardThumb").src = state.pageAvatar;
+      document.getElementById("feedCardHeadline").textContent = state.feedHeadline;
+      document.getElementById("dailyBudgetDisplay").innerHTML = `&#8377;${formattedBudget} daily budget`;
+      document.getElementById("setupBudgetSub").innerHTML = `&#8377;${formattedBudget} INR per day, Highest Volume`;
+
+      closeEditModal();
+    }
+
+    function duplicateCampaign() {
+      state.campaignName = state.campaignName + " (Copy)";
+      document.getElementById("campaignTitleDisplay").textContent = state.campaignName;
+    }
+
+    function openFeedPreview() {
+      document.getElementById("feedCardHeadline").textContent = state.feedHeadline;
+      document.getElementById("feedPreviewScreen").classList.add("open");
+    }
+
+    function closeFeedPreview() {
+      document.getElementById("feedPreviewScreen").classList.remove("open");
+    }
+
+    function toggleFeedLike() {
+      state.liked = !state.liked;
+      state.likes += state.liked ? 1 : -1;
+      document.getElementById("likeCountText").textContent = state.likes;
+      document.getElementById("feedLikeBtn").classList.toggle("liked", state.liked);
+    }
+
+    function incrementComment() {
+      state.comments += 1;
+      document.getElementById("commentCountText").textContent =
+        state.comments + (state.comments === 1 ? " comment" : " comments");
+    }
+
+    function toggleSubscribe() {
+      state.subscribed = !state.subscribed;
+      const btn = document.getElementById("subscribeBtn");
+      btn.textContent = state.subscribed ? "Subscribed" : "Subscribe";
+    }
+  </script>
+</body>
+</html>
